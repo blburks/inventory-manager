@@ -1,59 +1,55 @@
-# InventoryManager
+# Inventory Manager
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
+A full-stack Angular web application for managing inventory items using the [restful-api.dev](https://restful-api.dev) public API.
 
-## Development server
+## Tech Stack
 
-To start a local development server, run:
+- Angular (latest)
+- Tailwind CSS
+- TypeScript
+- restful-api.dev Public API
 
-```bash
-ng serve
+## Setup Instructions
+
+### Prerequisites
+- Node.js (v18 or higher)
+- Angular CLI (`npm install -g @angular/cli`)
+
+### Installation
+
+1. Clone the repository:
+```
+   git clone <your-repo-url>
+   cd inventory-manager
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+2. Install dependencies:
+```
+   npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
+3. Run the development server:
+```
+   ng serve
 ```
 
-## Building
+4. Open your browser at `http://localhost:4200`
 
-To build the project run:
+## Features
 
-```bash
-ng build
-```
+- View all inventory objects from the public API
+- View details for a single object
+- Create a new object with form validation
+- Edit an existing object
+- Delete an object
+- Login page with basic authentication
+- 404 page for unknown routes
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Test Login Credentials
 
-## Running unit tests
+- Email: admin@test.com
+- Password: password123
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## API
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Base URL: `https://api.restful-api.dev/objects`

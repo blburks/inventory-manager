@@ -1,0 +1,44 @@
+<div class="space-y-6">
+  @if (loading) {
+    <p class="text-gray-400">Loading...</p>
+  }
+
+  @if (error) {
+    <p class="text-red-400">{{ error }}</p>
+  }
+
+  @if (object) {
+    <div class="bg-gray-800 rounded-xl border border-gray-700 p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold text-white">{{ object.name }}</h1>
+        <div class="flex gap-3">
+          <a [routerLink]="['/objects', object.id, 'edit']" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg text-sm">Edit</a>
+          <a routerLink="/objects" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm">Back</a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="bg-gray-700 rounded-lg px-4 py-3">
+          <span class="text-gray-400 text-sm">ID</span>
+          <p class="text-white">{{ object.id }}</p>
+        </div>
+        <div class="bg-gray-700 rounded-lg px-4 py-3">
+          <span class="text-gray-400 text-sm">Name</span>
+          <p class="text-white">{{ object.name }}</p>
+        </div>
+
+        @if (object.data) {
+          @for (key of objectKeys(object.data); track key) {
+            <div class="bg-gray-700 rounded-lg px-4 py-3">
+              <span class="text-gray-400 text-sm">{{ key }}</span>
+              <p class="text-white">{{ object.data[key] }}</p>
+            </div>
+          }
+        } @else {
+          <p class="text-gray-400">No additional data available.</p>
+        }
+      </div>
+    </div>
+  }
+</div>
+
